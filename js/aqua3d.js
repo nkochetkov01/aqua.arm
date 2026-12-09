@@ -250,6 +250,10 @@ const FISH = {
   malawi_b: { a: 0x2c6fe0, b: 0x9cc4ff, tail: 0x1d4fb0, L: .15, fat: .3, pat: 'bars' },
   severum: { a: 0xd9862e, b: 0xf3d08a, tail: 0xc9701f, L: .2, fat: .55, pat: 'bars' },
   tilapia: { a: 0x7d8a92, b: 0xd5dde2, tail: 0x6a7780, L: .22, fat: .34, pat: 'bars' },
+  barb: { a: 0xe8b444, b: 0xfff0c8, tail: 0xe0452a, L: .09, fat: .4, school: 1, pat: 'bars' },
+  sword: { a: 0xff6a1a, b: 0xffc89a, tail: 0xff7a2a, L: .12, fat: .26 },
+  lemon: { a: 0xffd000, b: 0xfff08a, tail: 0xffc000, L: .12, fat: .27 },
+  julido: { a: 0xf1e6c8, b: 0xfffaf0, tail: 0xd8c9a4, L: .13, fat: .22, pat: 'stripes' },
   frontosa: { a: 0xf2f4f7, b: 0xffffff, tail: 0x6f9fe0, L: .24, fat: .42, pat: 'frontosa' }
 };
 const fishGeoCache = {};
@@ -273,6 +277,7 @@ function fishGeo(kind) {
       if (s.pat === 'tern' && Math.abs(u - .25) < .05) c.setRGB(.12, .13, .14);
       if (s.pat === 'bars' && Math.sin(u * 15 + 1) > .55 && yn > -.6) c.multiplyScalar(.45);
       if (s.pat === 'frontosa' && Math.sin(u * 17 + .6) > .25 && u < .55) c.setRGB(.06, .07, .09);
+      if (s.pat === 'stripes' && Math.abs(Math.sin(yn * 7.5)) > .82 && u < .6) c.setRGB(.13, .11, .09);
       if (s.pat === 'edge' && yn > .72) c.setRGB(.08, .08, .08);
       if (s.pat === 'spots' && Math.sin(u * 40) * Math.sin(yn * 25) > .6) c.setRGB(.9, .82, .6);
     }

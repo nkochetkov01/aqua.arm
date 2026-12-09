@@ -83,19 +83,27 @@ glo:{n:'Тернеция GloFish',g:'peace',t:'Мирные',size:'5–6 см',t
 guppy:{n:'Гуппи',g:'peace',t:'Мирные',size:'3–5 см',tank:'от 10 л',temper:'Мирные, живородящие',keep:'Несколько рыбок',about:'Маленькие рыбки с пышными яркими хвостами. Хороший выбор для первого аквариума.',k:{guppy:4},w:34},
 anc:{n:'Анциструс',g:'any',t:'Уживается со всеми',size:'8–12 см',tank:'от 50 л',temper:'Мирный, донный сом',keep:'1–2 рыбки',about:'Сомик-присоска: живёт у дна, чистит стёкла и коряги от налёта. Уживается и с мирными рыбками, и с цихлидами.',k:{anc:1},w:54},
 malawi:{n:'Малавийские цихлиды',g:'afr',t:'Цихлиды · Африка',size:'8–12 см',tank:'от 150 л',temper:'Агрессивные, делят территорию',keep:'Группа, много камней и укрытий',about:'Яркие жёлтые и синие цихлиды из озера Малави. За ними интересно наблюдать: постоянно выясняют, кто где живёт.',k:{malawi_y:3,malawi_b:3},w:62,big:1},
+barb:{n:'Суматранский барбус',g:'peace',t:'Стайные · бойкие',size:'',tank:'',temper:'Бойкий и шустрый, гоняет соседей',keep:'Стайка от 6 рыбок',about:'Золотистая рыбка с чёрными полосами и красными плавниками. Есть и светящиеся зелёные GloFish. В стае ведёт себя спокойнее.',k:{barb:6},w:40},
+sword:{n:'Меченосец',g:'peace',t:'Мирные · живородящие',size:'',tank:'',temper:'Мирный, подвижный',keep:'Один самец и несколько самок',about:'Яркая оранжевая рыбка. У самца нижняя часть хвоста вытянута в длинный «меч». Неприхотливый, подходит новичкам.',k:{sword:3},w:44},
+lemon:{n:'Лимонная цихлида',g:'afr',t:'Цихлиды · Танганьика',size:'',tank:'',temper:'Охраняет свою территорию',keep:'Пара, много камней и укрытий',about:'Небольшая ярко-жёлтая цихлида из озера Танганьика. Живёт среди камней и защищает свой уголок.',k:{lemon:2},w:50},
+julido:{n:'Юлидохромис',g:'afr',t:'Цихлиды · Танганьика',size:'',tank:'',temper:'Спокойный, но держит территорию',keep:'Пара, камни и щели',about:'Вытянутая цихлида с тёмными продольными полосами. Плавает у камней, часто вниз головой или боком.',k:{julido:2},w:50},
 frontosa:{n:'Фронтоза',g:'afr2',t:'Цихлиды · Африка',size:'до 30 см',tank:'от 300 л',temper:'Спокойная, но крупная',keep:'Группа в большом аквариуме',about:'Крупная полосатая цихлида с «шишкой» на лбу. Мелкую рыбу воспринимает как корм.',k:{frontosa:3},w:92,big:1},
 tilapia:{n:'Тиляпия',g:'afr3',t:'Цихлиды · Африка',size:'20–30 см',tank:'от 200 л',temper:'Агрессивная, крупная',keep:'Пара или группа одного вида',about:'Крупная и драчливая цихлида. Нужен просторный аквариум и прочный декор.',k:{tilapia:2},w:84,big:1},
 severum:{n:'Северум',g:'amer',t:'Цихлиды · Америка',size:'до 20 см',tank:'от 200 л',temper:'Агрессивный при защите территории',keep:'Пара или небольшая группа',about:'Американская цихлида с высоким круглым телом. Спокойнее многих цихлид, но мелких рыбок съест.',k:{severum:2},w:82,big:1}};
 const IDS=Object.keys(SP);
-const SMALL=['neon','tern','glo','guppy'];
+const SMALL=['neon','tern','glo','guppy','barb','sword'];
 /* compatibility: [level, why] — 0 ok, 1 careful, 2 no */
 const pairs={};const set=(a,b,l,w)=>{pairs[a+'|'+b]=pairs[b+'|'+a]=[l,w]};
-SMALL.forEach(a=>['malawi','frontosa','tilapia','severum'].forEach(b=>set(a,b,2,'Цихлиды крупные и агрессивные: мелких рыбок загоняют или съедят.')));
+SMALL.forEach(a=>['malawi','frontosa','tilapia','severum','lemon','julido'].forEach(b=>set(a,b,2,'Цихлиды крупные и агрессивные: мелких рыбок загоняют или съедят.')));
 ['tern','glo'].forEach(a=>set(a,'guppy',1,'Тернеции могут обкусывать пышные хвосты гуппи.'));
 set('malawi','frontosa',1,'Обе из Африки, но фронтоза крупнее и может съесть мелких малавийцев. Нужен очень большой аквариум.');
 set('malawi','tilapia',1,'Тиляпия крупная и драчливая. Лучше держать отдельно.');
 set('frontosa','tilapia',1,'Две крупные цихлиды будут постоянно делить территорию.');
-['malawi','frontosa','tilapia'].forEach(a=>set(a,'severum',2,'Американские и африканские цихлиды живут в разной воде и не уживаются вместе.'));
+['malawi','frontosa','tilapia','lemon','julido'].forEach(a=>set(a,'severum',2,'Американские и африканские цихлиды живут в разной воде и не уживаются вместе.'));
+set('barb','guppy',2,'Барбусы обкусывают длинные хвосты гуппи.');
+set('barb','neon',1,'Барбусы бойкие и могут гонять неонов. Нужна большая стайка и много места.');
+set('barb','sword',1,'Барбусы могут щипать плавники меченосцам.');
+['lemon','julido'].forEach(a=>{set(a,'frontosa',1,'Все из Танганьики, но крупная фронтоза может съесть мелких цихлид.');set(a,'malawi',1,'Малавийцы активнее и могут затравить. Нужно много камней и места.');set(a,'tilapia',2,'Тиляпия слишком крупная и драчливая для них.')});
 const cmp=(a,b)=>a===b?[0,'']:pairs[a+'|'+b]||[0,'Хорошо уживаются вместе.'];
 
 /* drawings: nose to the right */
@@ -115,6 +123,10 @@ case 'guppy':d=`<linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offs
 case 'anc':d=gr('#6a5440','#9c8466');b=tail(9,'#4a3a2a')+body(9,`url(#${u})`)+`<path d="M34 22Q46 6 64 22Z" fill="#4f3e2d"/>`+[30,40,50,60,70,36,46,56,66].map((x,i)=>`<circle cx="${x}" cy="${i<5?27:34}" r="1.4" fill="#e8d8b0"/>`).join('')+`<circle cx="88" cy="33" r="3.4" fill="#3c2f22"/>`+eye(80,26,2);break;
 case 'malawi':d=gr('#ffd21a','#fff0a0');b=tail(11,'#ffc400')+body(12,`url(#${u})`)+`<path d="M30 23Q54 13 80 22L78 25Q54 17 33 26Z" fill="#111"/><path d="M34 42Q46 52 58 43Z" fill="#111"/>`+eye(81,27,2.8);break;
 case 'malawi_b':d=gr('#2c6fe0','#9cc4ff');b=tail(11,'#1d4fb0')+body(12,`url(#${u})`)+[38,48,58,68].map(x=>`<path d="M${x} 22v18" stroke="#123e8a" stroke-width="3" opacity=".7"/>`).join('')+`<path d="M30 23Q54 13 80 22L78 25Q54 17 33 26Z" fill="#0d2f6b"/>`+eye(81,27,2.8);break;
+case 'barb':d=gr('#f0c04e','#fff0c4')+`<clipPath id="${u}c">${body(15,'#000').replace('fill="#000"','')}</clipPath>`;b=tail(10,'#e0452a')+body(15,`url(#${u})`)+`<g clip-path="url(#${u}c)">${[34,48,62,76].map(x=>`<rect x="${x-2}" y="0" width="4" height="62" fill="#141414"/>`).join('')}</g>`+`<path d="M44 16Q50 5 58 16Z" fill="#e0452a"/><path d="M30 44Q40 55 52 45Z" fill="#e0452a"/>`+eye(83,27,2.6);break;
+case 'sword':d=gr('#ff6a1a','#ffc89a');b=`<path d="M25 31 8 19Q12 28 10 31Z" fill="#ff7a2a"/><path d="M25 31 2 44 0 47 24 37Z" fill="#111"/><path d="M25 31 10 31Q14 38 6 44Z" fill="#ff8a3a"/>`+body(10,`url(#${u})`)+`<path d="M44 21Q52 11 62 21Z" fill="#ff7a2a"/>`+eye(81,28,2.4);break;
+case 'lemon':d=gr('#ffd000','#fff08a');b=tail(9,'#ffc000')+body(10,`url(#${u})`)+`<path d="M30 22Q54 14 78 22" stroke="#ffb000" stroke-width="3" fill="none"/><path d="M38 40Q50 48 62 41" stroke="#ffb000" stroke-width="3" fill="none"/>`+eye(82,28,2.6);break;
+case 'julido':d=gr('#f3e8cc','#fffaf0');b=tail(9,'#d8c9a4')+body(10,`url(#${u})`)+[24.5,30,35.5].map(y=>`<path d="M28 ${y}Q56 ${y-2} 86 ${y+.5}" stroke="#2a241c" stroke-width="2.6" fill="none"/>`).join('')+`<path d="M30 21Q56 14 82 21" stroke="#3a3328" stroke-width="2" fill="none"/>`+eye(82,28,2.4);break;
 case 'frontosa':d=gr('#f3f5f8','#ffffff')+`<clipPath id="${u}c">${body(17,'#000',5).replace('fill="#000"','')}</clipPath>`;b=tail(12,'#6f9fe0')+body(17,`url(#${u})`,5)+`<g clip-path="url(#${u}c)">${[30,41,52,63,74].map(x=>`<rect x="${x}" y="0" width="5.5" height="62" fill="#14171c"/>`).join('')}</g><path d="M30 46Q42 60 58 47Z" fill="#6f9fe0"/>`+eye(83,26,3);break;
 case 'tilapia':d=gr('#8a979f','#dfe6ea');b=tail(11,'#6a7780')+body(13,`url(#${u})`)+`<path d="M28 23Q54 11 82 21L80 24Q54 17 31 27Z" fill="#5f6b73"/>`+[40,50,60,70].map(x=>`<path d="M${x} 21v19" stroke="#4d585f" stroke-width="2.4" opacity=".55"/>`).join('')+eye(81,27,3);break;
 case 'severum':d=gr('#e0912f','#f6d68f');b=`<path d="M30 31 10 16Q16 31 10 46Z" fill="#c9701f"/>`+`<path d="M90 31C88 12 66 6 50 7 36 8 28 18 26 31 28 44 36 54 50 55 66 56 88 50 90 31Z" fill="url(#${u})"/>`+[42,52,62].map(x=>`<path d="M${x} 10v42" stroke="#8a4a14" stroke-width="3" opacity=".45"/>`).join('')+`<path d="M30 16Q50 2 76 10L74 14Q50 8 34 20Z" fill="#c9701f"/>`+`<circle cx="80" cy="25" r="3.2" fill="#c0281e"/><circle cx="80" cy="25" r="1.6" fill="#0b1420"/>`;break}
@@ -123,6 +135,8 @@ return `<svg viewBox="0 0 96 62" aria-hidden="true"><defs>${d}</defs>${b}</svg>`
 const SWIM={neon:['neon'],tern:['tern'],glo:['glo','glo_g','glo_b'],guppy:['guppy'],anc:['anc'],malawi:['malawi','malawi_b'],frontosa:['frontosa'],tilapia:['tilapia'],severum:['severum']};
 const COUNT={neon:8,tern:5,glo:6,guppy:4,anc:1,malawi:6,frontosa:3,tilapia:2,severum:2};
 
+const PHOTO=Object.fromEntries(['neon','tern','glo','guppy','anc','malawi','frontosa','tilapia','severum','barb','sword','lemon','julido'].map(k=>[k,'img/fish/'+k+'.webp']));
+const pic=id=>`<span class="pic pic-${id}">${draw(id)}${PHOTO[id]?`<img src="${PHOTO[id]}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:''}</span>`;
 const box=$('#fishbox');if(!box)return;
 let sel=['neon','glo','anc'];try{const v=JSON.parse(localStorage.getItem('aqua-fish')||'null');if(Array.isArray(v))sel=v.filter(x=>SP[x])}catch(e){}
 let flt='all',cur=sel[0]||'neon';
@@ -142,18 +156,25 @@ const render=()=>{
  st.innerHTML=!sel.length?'Выберите рыбок справа':cf.length?cf.map(c=>`<span><b>${SP[c[0]].n} + ${SP[c[1]].n}:</b> ${c[3]}</span>`).join(''):'<span><b>Все рыбки уживаются вместе.</b> Такое сочетание можно запускать.</span>';
  const big=sel.some(x=>SP[x].big);
  $('#fneed').textContent=big?'Цихлидам нужен большой аквариум, поэтому выбран вариант «Больше».':'';
- const s=SP[cur];$('#fcard').innerHTML=`<div class="fcpic">${draw(cur)}</div><div><p class="fct">${s.t}</p><p class="fcn">${s.n}</p><p class="fca">${s.about}</p><p class="fcm"><span>${s.size}</span><span>${s.keep}</span><span>Аквариум ${s.tank}</span></p></div>`;
+ const s=SP[cur];$('#fcard').innerHTML=`<div class="fcpic">${draw(cur)}</div><div><p class="fct">${s.t}</p><p class="fcn">${s.n}</p><p class="fca">${s.about}</p><p class="fcm"><span>${s.keep}</span></p></div>`;
  
  try{localStorage.setItem('aqua-fish',JSON.stringify(sel))}catch(e){}
 
  /* tell the 3D studio */
  if(big&&window.AQUA.BS.vol!=='big')window.AQUA.BS.vol='big';window.AQUA.render&&window.AQUA.render();
 };
+/* hover card: picture and facts for each fish */
+{const tip=document.createElement('div');tip.className='ftip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);let on=null;
+const show=b=>{const s=SP[b.dataset.id];if(!s)return;on=b;tip.innerHTML=`<div class="ftp">${pic(b.dataset.id)}</div><p class="ftt">${s.t}</p><p class="ftn">${s.n}</p><p class="fta">${s.about}</p><dl><div><dt>Характер</dt><dd>${s.temper}</dd></div><div><dt>Как держать</dt><dd>${s.keep}</dd></div></dl>`;
+ const r=b.getBoundingClientRect(),W=300;let x=r.left+r.width/2-W/2;x=Math.max(10,Math.min(innerWidth-W-10,x));tip.style.left=x+'px';tip.classList.add('on');const h=tip.offsetHeight;let y=r.top-h-10;if(y<10)y=r.bottom+10;tip.style.top=y+'px'};
+const hide=()=>{on=null;tip.classList.remove('on')};
+if(matchMedia('(hover:hover)').matches){chips.addEventListener('pointerover',e=>{const b=e.target.closest('.fchip');if(b&&b!==on)show(b)});chips.addEventListener('pointerleave',hide);addEventListener('scroll',hide,{passive:true})}
+chips.addEventListener('focusin',e=>{const b=e.target.closest('.fchip');if(b)show(b)});chips.addEventListener('focusout',hide);}
 chips.addEventListener('click',e=>{const b=e.target.closest('.fchip');if(!b)return;const id=b.dataset.id;cur=id;
  if(sel.includes(id)){sel=sel.filter(x=>x!==id)}else{const gone=sel.filter(x=>cmp(id,x)[0]===2);if(gone.length){sel=sel.filter(x=>!gone.includes(x));say(`Убрали: ${gone.map(x=>SP[x].n).join(', ')}. ${cmp(id,gone[0])[1]}`)}sel.push(id)}
  render()});
 document.querySelectorAll('#fflt button').forEach(b=>b.addEventListener('click',()=>{flt=b.dataset.f;document.querySelectorAll('#fflt button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
-const PRE={calm:['neon','glo','anc'],glow:['glo','tern','anc'],guppy:['guppy','neon','anc'],malawi:['malawi','anc'],front:['frontosa','anc'],amer:['severum','anc']};
+const PRE={tang:['lemon','julido','anc'],barb:['barb','tern','anc'],calm:['neon','glo','anc'],glow:['glo','tern','anc'],guppy:['guppy','neon','anc'],malawi:['malawi','anc'],front:['frontosa','anc'],amer:['severum','anc']};
 document.querySelectorAll('#fpre button').forEach(b=>b.addEventListener('click',()=>{sel=[...PRE[b.dataset.p]];cur=sel[0];render()}));
 $('#fclear').addEventListener('click',()=>{sel=[];render()});
 
