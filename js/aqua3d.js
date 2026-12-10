@@ -124,12 +124,19 @@ function stage(host, opt = {}) {
   const S = { r, scene, cam, host, canvas, t: 0, upd: [], yaw: 0, pitch: 0, ty: 0, tp: 0, dist: 4, target: new T.Vector3(0, .4, 0), elev: .16, fitW: 2, fitH: 1, fitD: 1, dragging: false, idle: 0, pr: DPR, acc: 0, n: 0 };
   const size = () => {
     const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
-    r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); fit(); if (S.drawn) draw(); kick();
+    r.setSize(w, h, false);
+    if (S.ref) {
+      /* fixed reference frame cropped like CSS object-fit:cover, so the 3D matches the still picture exactly */
+      const [RW, RH] = S.ref(), k = Math.max(w / RW, h / RH), fw = RW * k, fh = RH * k;
+      cam.aspect = RW / RH; cam.setViewOffset(fw, fh, (fw - w) / 2, (fh - h) / 2, w, h);
+    } else cam.aspect = w / h;
+    cam.updateProjectionMatrix(); fit(); if (S.drawn) draw(); kick();
   };
   function fit() {
     const vf = cam.fov * PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * cam.aspect);
     S.dist = (S.cover ? Math.min : Math.max)((S.fitW / 2) / Math.tan(hf / 2), (S.fitH / 2) / Math.tan(vf / 2)) + S.fitD / 2;
   }
+  S.resize = size;
   S.fit = (w, h, d, ty) => { S.fitW = w; S.fitH = h; S.fitD = d; S.target.y = ty; fit(); kick(); };
   new ResizeObserver(size).observe(host);
   let vis = false, raf = 0, last = 0;
@@ -573,7 +580,7 @@ function aquarium(S, st, hero) {
   if (tk.waterMat) { tk.waterMat.color.set(on ? 0x6cc6ec : 0x2f6a8e).convertSRGBToLinear(); tk.waterMat.userData.lin = 1; }
   root.add(lights(S.scene, tk, on));
   linearize(root);
-  return { root, upd, W, H, D };
+  return { root, upd, W, H, D, fishG: sc.g };
 }
 
 /* ---------- hero ---------- */
@@ -583,8 +590,12 @@ if (heroHost) {
   try {
     const S = stage(heroHost, { fov: 28, sway: .05, drag: 0, shadows: true });
     S.elev = .04; S.cover = true;
+    const mq = matchMedia('(max-width: 900px)');
+    S.ref = () => mq.matches ? [975, 1938] : [1920, 1009];
+    mq.addEventListener && mq.addEventListener('change', S.resize); S.resize();
     const A = aquarium(S, { gr: 'white', bg: 'plants', dec: ['plants', 'stones', 'grot', 'coral', 'bonsai', 'pine'], lt: 'on' }, true);
     S.scene.add(A.root); S.upd.push(...A.upd);
+    if (/[?&]still\b/.test(location.search)) A.fishG.visible = false; /* only used to render the loading picture */
     S.fit(A.W * .86, A.H * .78, A.D * .2, A.H * .5);
     S.onReady = () => heroHost.classList.add('is3d'); S.kick();
     heroHost.querySelectorAll('.bub').forEach(b => b.remove());
