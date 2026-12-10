@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nkochetkov01.github.io/aqua.arm/sitemap.xml

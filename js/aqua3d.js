@@ -7,7 +7,7 @@ if (!T) return;
 try { const c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) return; } catch (e) { return; }
 
 const LITE = !!window.AQUA_LITE;
-const DPR = Math.min(window.devicePixelRatio || 1, LITE ? 1.5 : 1.75);
+const DPR = Math.min(window.devicePixelRatio || 1, LITE ? 1.35 : 1.75);
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PI = Math.PI, TAU = PI * 2;
 const rng = s => () => (s = s * 16807 % 2147483647) / 2147483647;
@@ -121,10 +121,10 @@ function stage(host, opt = {}) {
   r.physicallyCorrectLights = false;
   const scene = new T.Scene(); scene.environment = makeEnv(r);
   const cam = new T.PerspectiveCamera(opt.fov || 30, 1, .05, 60);
-  const S = { r, scene, cam, host, canvas, t: 0, upd: [], yaw: 0, pitch: 0, ty: 0, tp: 0, dist: 4, target: new T.Vector3(0, .4, 0), elev: .16, fitW: 2, fitH: 1, fitD: 1, dragging: false, idle: 0 };
+  const S = { r, scene, cam, host, canvas, t: 0, upd: [], yaw: 0, pitch: 0, ty: 0, tp: 0, dist: 4, target: new T.Vector3(0, .4, 0), elev: .16, fitW: 2, fitH: 1, fitD: 1, dragging: false, idle: 0, pr: DPR, acc: 0, n: 0 };
   const size = () => {
     const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
-    r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); fit(); kick();
+    r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); fit(); if (S.drawn) draw(); kick();
   };
   function fit() {
     const vf = cam.fov * PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * cam.aspect);
@@ -139,17 +139,22 @@ function stage(host, opt = {}) {
   S.kick = kick;
   function frame(now) {
     raf = 0; if (!vis || document.hidden) return;
-    if (LITE && last && now - last < 31) { raf = requestAnimationFrame(frame); return; }
-    const dt = last ? Math.min(.06, (now - last) / 1000) : .016; last = now;
+    const raw = last ? (now - last) / 1000 : .016; const dt = Math.min(.05, raw); last = now;
+    /* adaptive quality: if the phone can't keep up, lower the resolution a step (never below 1x) */
+    if (raw < .2) { S.acc += raw; S.n++; if (S.acc > 1.5) { const avg = S.acc / S.n; S.acc = 0; S.n = 0; if (avg > .022 && S.pr > 1) { S.pr = Math.max(1, S.pr - .2); r.setPixelRatio(S.pr); const w = host.clientWidth, h = host.clientHeight; if (w && h) r.setSize(w, h, false); } } }
     S.t += REDUCED ? 0 : dt;
     if (!S.dragging) { S.idle += dt; if (opt.sway && S.idle > 1.5) S.ty += (Math.sin(S.t * .18) * opt.sway - S.ty) * .02; }
     S.yaw += (S.ty - S.yaw) * .08; S.pitch += (S.tp - S.pitch) * .08;
+    for (const u of S.upd) u(dt, S.t);
+    draw();
+    if (!REDUCED || S.dragging) raf = requestAnimationFrame(frame);
+  }
+  function draw() {
     const e = S.elev + S.pitch, d = S.dist;
     cam.position.set(S.target.x + Math.sin(S.yaw) * Math.cos(e) * d, S.target.y + Math.sin(e) * d, S.target.z + Math.cos(S.yaw) * Math.cos(e) * d);
     cam.lookAt(S.target);
-    for (const u of S.upd) u(dt, S.t);
-    r.render(scene, cam);
-    if (!REDUCED || S.dragging) raf = requestAnimationFrame(frame);
+    r.render(scene, cam); S.drawn = true;
+    if (S.onReady) { const f = S.onReady; S.onReady = null; requestAnimationFrame(() => requestAnimationFrame(f)); }
   }
   if (opt.drag) {
     canvas.style.touchAction = 'pan-y'; canvas.style.cursor = 'grab';
@@ -581,7 +586,7 @@ if (heroHost) {
     const A = aquarium(S, { gr: 'white', bg: 'plants', dec: ['plants', 'stones', 'grot', 'coral', 'bonsai', 'pine'], lt: 'on' }, true);
     S.scene.add(A.root); S.upd.push(...A.upd);
     S.fit(A.W * .86, A.H * .78, A.D * .2, A.H * .5);
-    heroHost.classList.add('is3d');
+    S.onReady = () => heroHost.classList.add('is3d'); S.kick();
     heroHost.querySelectorAll('.bub').forEach(b => b.remove());
   } catch (e) { console.warn('3D hero off', e); }
 }
@@ -601,7 +606,7 @@ if (bHost) lazy(bHost, () => {
     };
     build((window.AQUA && window.AQUA.BS) || { vol: '36', gr: 'white', bg: 'plants', dec: ['pine', 'coral', 'plants'], lt: 'on' });
     let tm = 0; window.addEventListener('aqua:b', e => { clearTimeout(tm); tm = setTimeout(() => build(e.detail), 60); });
-    bHost.classList.remove('loading'); bHost.classList.add('is3d');
+    S.onReady = () => { bHost.classList.remove('loading'); bHost.classList.add('is3d'); }; S.kick();
   } catch (e) { console.warn('3D studio off', e); }
 });
 
@@ -742,7 +747,7 @@ if (tHost) lazy(tHost, () => {
     });
     linearize(S.scene);
     S.fit(W * 1.12, H * 1.5, D, H * .45);
-    tHost.classList.remove('loading'); tHost.classList.add('is3d');
+    S.onReady = () => { tHost.classList.remove('loading'); tHost.classList.add('is3d'); }; S.kick();
   } catch (e) { console.warn('3D terrarium off', e); }
 });
 })();

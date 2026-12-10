@@ -2,11 +2,14 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; child-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AQUA.ARM — аквариумы Алматы</title>
 <meta name="claude:search" content="Сайт магазина аквариумов и террариумов в Алматы в фирменном синем цвете. Тёмно-синий первый экран про аквариумы и террариумы под ключ с 3D-аквариумом, сборка аквариума с рыбками и проверкой совместимости или террариума для черепахи в 3D, декор с фото магазина, вопросы и карта Казахстана с магазином. Похоже на лендинг премиального зоомагазина.">
-<link rel="icon" type="image/png" href="img/logo.png">
-<link rel="apple-touch-icon" href="img/logo.png">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
 <meta name="theme-color" content="#1f6fc4">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nkochetkov01.github.io/aqua.arm/">
@@ -66,11 +69,11 @@
 <a class="logo" href="#home"><img src="img/logo.webp" alt="" width="42" height="42"><span class="lt">AQUA.ARM<small>Магазин аквариумов и террариумов, Алматы</small></span></a>
 <nav class="links" aria-label="Главное меню"><a href="#studio">Комплекты</a><a href="#studio" data-mode="terra">Террариумы</a><a href="#fishbox">Рыбки</a><a href="#decor">Декор</a><a href="#faq">Вопросы</a><a href="#find">Контакты</a></nav>
 <span class="pill st" data-status>Ежедневно 10:00–19:00</span>
-<a class="btn b-b" href="https://wa.me/77781866604" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg><span>WhatsApp</span></a>
+<a class="btn b-b" href="https://wa.me/77781866604" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#wa"/></svg><span>WhatsApp</span></a>
 </div></header>
 
 <section class="hero hfull" id="home">
-<div class="stage-hero" id="heroStage" role="img" aria-label="Аквариум с растениями, гротом, кораллами и рыбками"><img class="still" src="img/hero.webp" srcset="img/hero-m.webp 960w, img/hero.webp 2304w" sizes="100vw" alt="" width="2304" height="1026" fetchpriority="high" decoding="async"></div>
+<div class="stage-hero" id="heroStage" role="img" aria-label="Аквариум с растениями, гротом, кораллами и рыбками"><picture><source media="(max-width: 900px)" srcset="img/hero-m.webp" width="975" height="1938"><img class="still" src="img/hero.webp" alt="" width="1920" height="1009" fetchpriority="high" decoding="async"></picture></div>
 <div class="hshade" aria-hidden="true"></div>
 <div class="wrap hcap">
 <h1 data-e="2" class="hh"><small>Собери свой</small><b>аквариум</b><span class="fun">рыбки в&nbsp;подарок</span></h1>
@@ -82,11 +85,11 @@
 <div class="hhead">
 <p class="lead">Аквариум соберём при вас — с&nbsp;фильтром, светом, грунтом, декором и&nbsp;рыбками в&nbsp;подарок. Для черепах подготовим террариум с&nbsp;лампами, островком и&nbsp;фильтром.</p>
 <div class="cta"><a class="btn b-w" href="#studio" data-mode="aqua">Собрать аквариум</a><a class="btn b-w2" href="#studio" data-mode="terra">Собрать террариум</a></div>
-<a class="hwa" href="https://wa.me/77781866604" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>или напишите нам в WhatsApp</a>
+<a class="hwa" href="https://wa.me/77781866604" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#wa"/></svg>или напишите нам в WhatsApp</a>
 </div>
 <ul class="proof">
 <li><b>от 18 000 ₸</b><span>аквариум под ключ с рыбками</span></li>
-<li><a href="https://2gis.kz/almaty/firm/70000001109867356" target="_blank" rel="noopener"><b>★ 5,0</b><span>44 оценки в 2ГИС</span></a></li>
+<li><a href="https://2gis.kz/almaty/firm/70000001109867356" target="_blank" rel="noopener noreferrer"><b>★ 5,0</b><span>44 оценки в 2ГИС</span></a></li>
 <li><b>10:00–19:00</b><span>ежедневно, без выходных</span></li>
 <li><a href="#find"><b>Жансугурова, 633</b><span>Турксибский район · маршрут</span></a></li>
 </ul>
@@ -117,7 +120,7 @@
 <div class="row inline"><p class="lbl">Подсветка</p><label class="tog"><input type="checkbox" id="lt" checked><span></span></label></div>
 </div>
 <div class="fplate" id="fishbox">
-<div class="fph"><div><p class="fpt">Рыбки в аквариум</p><p class="small">Нажимайте на рыбок — они поплывут в 3D. Кто не уживётся вместе, подсветим. Как в нашем <a href="https://www.instagram.com/reel/DgcunsGIRmj/" target="_blank" rel="noopener">видео</a>.</p></div>
+<div class="fph"><div><p class="fpt">Рыбки в аквариум</p><p class="small">Нажимайте на рыбок — они поплывут в 3D. Кто не уживётся вместе, подсветим. Как в нашем <a href="https://www.instagram.com/reel/DgcunsGIRmj/" target="_blank" rel="noopener noreferrer">видео</a>.</p></div>
 <div class="seg sm" id="fflt" role="group" aria-label="Какие рыбки"><button type="button" data-f="all" aria-pressed="true">Все</button><button type="button" data-f="peace" aria-pressed="false">Мирные</button><button type="button" data-f="cich" aria-pressed="false">Цихлиды</button></div></div>
 <div class="fpre" id="fpre"><button type="button" data-p="calm">Мирная стайка</button><button type="button" data-p="glow">GloFish</button><button type="button" data-p="guppy">Гуппи и неоны</button><button type="button" data-p="malawi">Малави</button><button type="button" data-p="front">Фронтозы</button><button type="button" data-p="tang">Танганьика</button><button type="button" data-p="barb">Барбусы</button><button type="button" data-p="amer">Северумы</button><button type="button" class="fclr" id="fclear">Очистить</button></div>
 <div class="fchips" id="fchips"></div>
@@ -125,7 +128,7 @@
 <div class="fcard" id="fcard"></div>
 <p class="small" id="fneed"></p>
 </div>
-<div class="buy"><div><span class="small">Ваша сборка · </span><span class="small" id="buyName">Комплект 36 л</span><b class="price" id="buyPrice">45 000–52 000 ₸</b></div><a class="btn b-b" id="buySend" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Заказать в WhatsApp</a></div>
+<div class="buy"><div><span class="small">Ваша сборка · </span><span class="small" id="buyName">Комплект 36 л</span><b class="price" id="buyPrice">45 000–52 000 ₸</b></div><a class="btn b-b" id="buySend" href="#" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#wa"/></svg>Заказать в WhatsApp</a></div>
 <p class="note">Цены из публикаций магазина в Instagram. Актуальную цену и наличие уточняйте в WhatsApp.</p>
 </div>
 </div>
@@ -136,7 +139,7 @@
 <p class="intro">Заводские террариумы для черепах и других рептилий. Добавляйте оборудование: черепаха сама покажет, нравится ли ей.</p>
 <div class="meter"><div class="mrow"><span>Комфорт черепахи</span><b id="tpct">0%</b></div><div class="bar"><i id="tbar"></i></div><p class="small" id="tmood"></p></div>
 <div class="titems" id="titems"></div>
-<div class="buy"><div><span class="small">Террариум под ключ</span><b class="price">Цена по запросу</b></div><a class="btn b-b" id="tsend" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Спросить в WhatsApp</a></div>
+<div class="buy"><div><span class="small">Террариум под ключ</span><b class="price">Цена по запросу</b></div><a class="btn b-b" id="tsend" href="#" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#wa"/></svg>Спросить в WhatsApp</a></div>
 </div>
 </div>
 </div>
@@ -151,7 +154,7 @@
 <h2 id="d-h">Декор и аксессуары в&nbsp;одном месте</h2>
 <p>Не знаете, что выбрать? Соберём набор под ваш бюджет и размер аквариума: от фильтра и лампы до домика-ананаса и панды.</p>
 <ul class="tags" id="accs"></ul>
-<a class="btn b-b" href="https://wa.me/77781866604?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%B4%D0%B5%D0%BA%D0%BE%D1%80" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Подобрать набор</a>
+<a class="btn b-b" href="https://wa.me/77781866604?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%B4%D0%B5%D0%BA%D0%BE%D1%80" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#wa"/></svg>Подобрать набор</a>
 </div>
 </div>
 </section>
@@ -191,9 +194,9 @@
 </ul>
 </div>
 <div class="routes">
-<a class="btn b-b" href="https://2gis.kz/almaty/firm/70000001109867356" target="_blank" rel="noopener">2ГИС</a>
-<a class="btn b-l" href="https://www.google.com/maps/search/?api=1&amp;query=43.330538%2C76.932715" target="_blank" rel="noopener">Google Карты</a>
-<a class="btn b-l" href="https://yandex.kz/maps/org/aqua_arm/98663199280/" target="_blank" rel="noopener">Яндекс</a>
+<a class="btn b-b" href="https://2gis.kz/almaty/firm/70000001109867356" target="_blank" rel="noopener noreferrer">2ГИС</a>
+<a class="btn b-l" href="https://www.google.com/maps/search/?api=1&amp;query=43.330538%2C76.932715" target="_blank" rel="noopener noreferrer">Google Карты</a>
+<a class="btn b-l" href="https://yandex.kz/maps/org/aqua_arm/98663199280/" target="_blank" rel="noopener noreferrer">Яндекс</a>
 </div>
 </div>
 </div>
@@ -202,14 +205,14 @@
 
 <section class="cband"><div class="wrap">
 <div><h2>Приходите выбрать аквариум вживую</h2><p>Покажем, подскажем и соберём при вас. Ежедневно с 10:00 до 19:00, ул. Ильяса Жансугурова, 633.</p></div>
-<div class="cta"><a class="btn b-w" href="https://wa.me/77781866604" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Написать в WhatsApp</a><a class="btn b-g" href="https://2gis.kz/almaty/firm/70000001109867356" target="_blank" rel="noopener"><svg class="ico"><use href="#pin"/></svg>Маршрут</a></div>
+<div class="cta"><a class="btn b-w" href="https://wa.me/77781866604" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#wa"/></svg>Написать в WhatsApp</a><a class="btn b-g" href="https://2gis.kz/almaty/firm/70000001109867356" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#pin"/></svg>Маршрут</a></div>
 </div></section>
 <footer><div class="wrap fgr">
 <div class="fb"><a class="logo" href="#home"><img src="img/logo.webp" alt="" width="44" height="44">AQUA.ARM</a><p>Аквариумы и террариумы под ключ в Алматы. Заводские аквариумы, декор, корм и рыбки в подарок.</p></div>
 <div><p class="fh">Магазин</p><p>ул. Ильяса Жансугурова, 633<br>Турксибский район, Алматы</p><p>Ежедневно 10:00–19:00</p></div>
-<div><p class="fh">Связь</p><p><a href="tel:+77781866604">8 778 186 6604</a><br><a href="tel:+77082469703">8 708 246 9703</a></p><p><a href="https://www.instagram.com/aqua.arm/" target="_blank" rel="noopener">Instagram @aqua.arm</a></p></div>
+<div><p class="fh">Связь</p><p><a href="tel:+77781866604">8 778 186 6604</a><br><a href="tel:+77082469703">8 708 246 9703</a></p><p><a href="https://www.instagram.com/aqua.arm/" target="_blank" rel="noopener noreferrer">Instagram @aqua.arm</a></p></div>
 <div><p class="fh">Разделы</p><p><br><a href="#studio">Комплекты</a><br><a href="#studio" data-mode="terra">Террариумы</a><br><a href="#decor">Декор</a><br><a href="#faq">Вопросы</a><br><a href="#find">Контакты</a></p></div>
-</div><div class="wrap fcopy"><span>© AQUA.ARM, Алматы</span><span>Карта: © участники OpenStreetMap · Фото рыбок: <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA</span></div></footer>
+</div><div class="wrap fcopy"><span>© AQUA.ARM, Алматы</span><span>Карта: © участники OpenStreetMap · Фото рыбок: <a href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, CC BY-SA</span></div></footer>
 
 <script src="js/script.js" defer></script>
 </body>

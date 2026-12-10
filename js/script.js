@@ -7,6 +7,8 @@ scrollTo(0,0);{let moved=false;const m=()=>{moved=true};['wheel','touchstart','k
 /* in-page links scroll smoothly without writing the section into the address */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const t=id&&document.getElementById(id);if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 
+/* anti-clickjacking: the public site must not be shown inside someone else's frame */
+if(window.top!==window.self&&/\.github\.io$/.test(location.hostname)){document.documentElement.style.visibility='hidden';try{window.top.location.replace(location.href)}catch(e){}}
 const WA='https://wa.me/77781866604?text=';
 const enc=s=>encodeURIComponent(s);
 const $=s=>document.querySelector(s);
@@ -44,7 +46,9 @@ gr:[['white','Белый песок','#f4efe4'],['color','Цветные кам�
 bg:[['plants','Растения','linear-gradient(#5fb9d6,#1f6b52)'],['blue','Синий','linear-gradient(#1d78c9,#0b3f86)'],['none','Без фона','#fff']],
 dec:[['pine','Домик-ананас'],['panda','Панда'],['coral','Кораллы'],['bonsai','Бонсай'],['ship','Кораблик'],['stones','Камни'],['plants','Живые растения'],['grot','Грот']]};
 const BS={vol:'36',gr:'white',bg:'plants',dec:['pine','coral','plants'],lt:'on'};
-try{const v=JSON.parse(localStorage.getItem('aqua-builder')||'null');if(v&&KITS[v.vol])Object.assign(BS,v)}catch(e){}
+/* saved state is validated against known values only (nothing foreign reaches the page) */
+const okv=(k,x)=>OPT[k].some(o=>o[0]===x);
+try{const v=JSON.parse(localStorage.getItem('aqua-builder')||'null');if(v&&typeof v==='object'){if(KITS[v.vol])BS.vol=String(v.vol);['gr','bg'].forEach(k=>{if(okv(k,v[k]))BS[k]=v[k]});if(Array.isArray(v.dec))BS.dec=v.dec.filter(x=>okv('dec',x)).slice(0,8);if(v.lt==='on'||v.lt==='off')BS.lt=v.lt}}catch(e){}
 $('#kits').innerHTML=Object.entries(KITS).map(([k,v])=>`<button type="button" class="kit" role="radio" data-v="${k}" aria-checked="false">${v.tag?`<span class="tag">${v.tag}</span>`:''}<b>${v.n}</b><span class="pr">${v.p}</span><span class="gf">${v.gift}</span></button>`).join('');
 document.querySelectorAll('.cust [data-g]').forEach(box=>{const k=box.dataset.g,multi=k==='dec';
 box.innerHTML=OPT[k].map(([v,l,c])=>`<label><input type="${multi?'checkbox':'radio'}" name="o-${k}" value="${v}"><span>${c?`<i style="background:${c}"></i>`:''}${l}</span></label>`).join('')});
@@ -136,9 +140,10 @@ const SWIM={neon:['neon'],tern:['tern'],glo:['glo','glo_g','glo_b'],guppy:['gupp
 const COUNT={neon:8,tern:5,glo:6,guppy:4,anc:1,malawi:6,frontosa:3,tilapia:2,severum:2};
 
 const PHOTO=Object.fromEntries(['neon','tern','glo','guppy','anc','malawi','frontosa','tilapia','severum','barb','sword','lemon','julido'].map(k=>[k,'img/fish/'+k+'.webp']));
-const pic=id=>`<span class="pic pic-${id}">${draw(id)}${PHOTO[id]?`<img src="${PHOTO[id]}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:''}</span>`;
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.closest('.pic'))t.remove()},true);
+const pic=id=>`<span class="pic pic-${id}">${draw(id)}${PHOTO[id]?`<img src="${PHOTO[id]}" alt="" loading="lazy" decoding="async">`:''}</span>`;
 const box=$('#fishbox');if(!box)return;
-let sel=['neon','glo','anc'];try{const v=JSON.parse(localStorage.getItem('aqua-fish')||'null');if(Array.isArray(v))sel=v.filter(x=>SP[x])}catch(e){}
+let sel=['neon','glo','anc'];try{const v=JSON.parse(localStorage.getItem('aqua-fish')||'null');if(Array.isArray(v))sel=[...new Set(v.filter(x=>typeof x==='string'&&Object.prototype.hasOwnProperty.call(SP,x)))].slice(0,IDS.length)}catch(e){}
 let flt='all',cur=sel[0]||'neon';
 window.AQUA.fishNames=()=>sel.map(x=>SP[x].n);
 window.AQUA.kindsFor=vol=>{const f={'12':.5,'19':.7,'36':1,'big':1.4};const kinds=[];sel.forEach(x=>Object.entries(SP[x].k).forEach(([k,n])=>{for(let i=0;i<Math.max(1,Math.round(n*(f[vol]||1)));i++)kinds.push(k)}));return kinds.slice(0,28)};
@@ -192,7 +197,7 @@ const TI=[
 ['hide','Укрытие','Место, где можно спрятаться',5,'i-tank'],
 ['temp','Термометр','Следить за температурой воды',5,'i-temp']];
 const TS={heat:1,uv:0,island:1,filter:0,ground:1,hide:0,temp:0};
-try{const v=JSON.parse(localStorage.getItem('aqua-terra')||'null');if(v)Object.assign(TS,v)}catch(e){}
+try{const v=JSON.parse(localStorage.getItem('aqua-terra')||'null');if(v&&typeof v==='object')Object.keys(TS).forEach(k=>{if(k in v)TS[k]=v[k]?1:0})}catch(e){}
 $('#titems').innerHTML=TI.map(([k,t,d,,ic])=>`<label class="titem"><input type="checkbox" value="${k}"><span class="dot"><svg><use href="#${ic}"/></svg></span><p><b>${t}</b><small>${d}</small></p><span class="tog"><span></span></span></label>`).join('');
 const tg=document.querySelectorAll('.titem');
 const renderT=()=>{const p=TI.reduce((a,x)=>a+(TS[x[0]]?x[3]:0),0);
